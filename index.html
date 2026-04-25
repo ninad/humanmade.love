@@ -108,14 +108,10 @@
     z-index: 1;
     min-height: 100svh;
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: 1fr auto;
     padding: clamp(1.5rem, 4vw, 2.25rem);
   }
-  header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
+  .mark, footer {
     font-family: 'Fraunces', serif;
     font-weight: 400;
     font-variation-settings: "SOFT" 0, "opsz" 9;
@@ -124,6 +120,7 @@
     text-transform: uppercase;
     color: var(--ink-soft);
   }
+  footer { text-align: center; }
   .love {
     color: var(--ink-warm);
     animation: love-breathe 16s ease-in-out infinite;
@@ -138,6 +135,11 @@
     place-items: center;
     padding: clamp(2rem, 8vw, 4rem) 0;
     text-align: center;
+  }
+  .hero {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 1.75rem);
+    justify-items: center;
   }
   p {
     margin: 0;
@@ -166,13 +168,13 @@
     <div class="blob-host" data-mag="-32"><div class="blob blob-2"></div></div>
   </div>
   <div class="page">
-    <header>
-      <span>humanmade<span class="love">.love</span></span>
-      <span>Coming soon</span>
-    </header>
     <main>
-      <p>A curated collection of humanmade objects.</p>
+      <div class="hero">
+        <span class="mark">humanmade<span class="love">.love</span></span>
+        <p>A curated collection of humanmade objects.</p>
+      </div>
     </main>
+    <footer>Coming soon</footer>
   </div>
   <script>
     (() => {
