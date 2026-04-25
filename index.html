@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>humanmade.love — coming soon</title>
+<meta name="description" content="Something human, made with love. Coming soon." />
+<meta name="theme-color" content="#f6f1ea" />
+<meta property="og:title" content="humanmade.love" />
+<meta property="og:description" content="Something human, made with love. Coming soon." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://humanmade.love" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%99%A1%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f6f1ea;
+    --bg-2: #efe7db;
+    --ink: #1a1714;
+    --ink-soft: #5a544c;
+    --rule: rgba(26, 23, 20, 0.12);
+    --accent: #b3372b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14110e;
+      --bg-2: #1c1814;
+      --ink: #f1ebe2;
+      --ink-soft: #a89f93;
+      --rule: rgba(241, 235, 226, 0.14);
+      --accent: #e57567;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, var(--bg-2), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, var(--bg-2), transparent 55%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  .page {
+    min-height: 100%;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+  header, footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .mark .heart {
+    color: var(--accent);
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    line-height: 1;
+    transform: translateY(1px);
+  }
+  main {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: clamp(2rem, 8vw, 5rem) 1rem;
+  }
+  .stack {
+    max-width: 38rem;
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    justify-self: center;
+  }
+  .eyebrow::before, .eyebrow::after {
+    content: "";
+    width: 1.25rem;
+    height: 1px;
+    background: var(--rule);
+  }
+  h1 {
+    font-family: 'Fraunces', 'Times New Roman', serif;
+    font-weight: 300;
+    font-variation-settings: "SOFT" 60;
+    font-style: italic;
+    font-size: clamp(2.5rem, 8vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  h1 .amp {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .lede {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0 auto;
+    max-width: 28rem;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    justify-self: center;
+    padding: 0.85rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    transition: border-color 200ms ease, transform 200ms ease, background-color 200ms ease;
+    background: transparent;
+  }
+  .cta:hover {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+  }
+  .cta .arrow {
+    transition: transform 200ms ease;
+  }
+  .cta:hover .arrow {
+    transform: translateX(3px);
+  }
+  footer {
+    margin-top: 2rem;
+  }
+  footer a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 200ms ease, border-color 200ms ease;
+  }
+  footer a:hover {
+    color: var(--ink);
+    border-bottom-color: var(--rule);
+  }
+  @keyframes beat {
+    0%, 100% { transform: translateY(1px) scale(1); }
+    20% { transform: translateY(1px) scale(1.18); }
+    40% { transform: translateY(1px) scale(1); }
+  }
+  .mark:hover .heart {
+    animation: beat 900ms ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="mark" href="/" aria-label="humanmade.love">
+        <span class="heart" aria-hidden="true">&#x2665;</span>
+        <span>humanmade<span style="opacity:.55">.love</span></span>
+      </a>
+      <span aria-hidden="true">MMXXVI</span>
+    </header>
+
+    <main>
+      <div class="stack">
+        <span class="eyebrow">Coming soon</span>
+        <h1>Something human,<br />made with <span class="amp">love</span>.</h1>
+        <p class="lede">A small, slow project in the works. No newsletter, no countdown — just back here when it&rsquo;s ready.</p>
+        <a class="cta" href="mailto:hello@humanmade.love?subject=hello%20humanmade.love">
+          <span>Say hello</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <span>&copy; humanmade.love</span>
+      <span><a href="mailto:hello@humanmade.love">hello@humanmade.love</a></span>
+    </footer>
+  </div>
+</body>
+</html>
