@@ -19,6 +19,7 @@
     --bg: #f6f1ea;
     --ink: #1a1714;
     --ink-soft: #6b6359;
+    --ink-warm: #8a614b;
     --blob-1: #e9b483;
     --blob-2: #d99aa0;
     --grain-blend: multiply;
@@ -29,6 +30,7 @@
       --bg: #14110e;
       --ink: #f1ebe2;
       --ink-soft: #968d80;
+      --ink-warm: #c4a288;
       --blob-1: #b85a28;
       --blob-2: #6e2f4a;
       --grain-blend: screen;
@@ -63,6 +65,12 @@
     opacity: var(--grain-opacity);
     mix-blend-mode: var(--grain-blend);
     z-index: 2;
+  }
+  .blob-host {
+    position: absolute;
+    inset: 0;
+    transition: transform 600ms cubic-bezier(.2,.7,.2,1);
+    will-change: transform;
   }
   .blob {
     position: absolute;
@@ -116,6 +124,15 @@
     text-transform: uppercase;
     color: var(--ink-soft);
   }
+  .love {
+    color: var(--ink-warm);
+    animation: love-breathe 16s ease-in-out infinite;
+    animation-delay: -8s;
+  }
+  @keyframes love-breathe {
+    0%, 100% { font-variation-settings: "SOFT" 0, "opsz" 9; }
+    50%      { font-variation-settings: "SOFT" 50, "opsz" 9; }
+  }
   main {
     display: grid;
     place-items: center;
@@ -138,23 +155,50 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .blob, p { animation: none !important; }
+    .blob, .love, p { animation: none !important; }
+    .blob-host { transition: none !important; transform: none !important; }
   }
 </style>
 </head>
 <body>
   <div class="atmosphere" aria-hidden="true">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
+    <div class="blob-host" data-mag="22"><div class="blob blob-1"></div></div>
+    <div class="blob-host" data-mag="-32"><div class="blob blob-2"></div></div>
   </div>
   <div class="page">
     <header>
-      <span>humanmade.love</span>
+      <span>humanmade<span class="love">.love</span></span>
       <span>Coming soon</span>
     </header>
     <main>
       <p>A curated collection of humanmade objects.</p>
     </main>
   </div>
+  <script>
+    (() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (matchMedia('(pointer: coarse)').matches) return;
+      const hosts = document.querySelectorAll('.blob-host');
+      let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+      const onMove = (e) => {
+        tx = (e.clientX / window.innerWidth - 0.5);
+        ty = (e.clientY / window.innerHeight - 0.5);
+        if (!raf) raf = requestAnimationFrame(tick);
+      };
+      const tick = () => {
+        raf = 0;
+        cx += (tx - cx) * 0.06;
+        cy += (ty - cy) * 0.06;
+        for (const h of hosts) {
+          const m = parseFloat(h.dataset.mag) || 20;
+          h.style.transform = `translate3d(${cx * m}px, ${cy * m}px, 0)`;
+        }
+        if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) {
+          raf = requestAnimationFrame(tick);
+        }
+      };
+      window.addEventListener('mousemove', onMove, { passive: true });
+    })();
+  </script>
 </body>
 </html>
